@@ -1,0 +1,19 @@
+---
+interface Props {
+  index: string;
+  title: string;
+  headingId: string;
+}
+
+const { index, title, headingId } = Astro.props;
+---
+
+<div class="lg:col-span-4">
+  <p class="text-[0.75rem] font-medium tracking-[0.18em] text-forest">{index}</p>
+  <h2
+    id={headingId}
+    class="mt-5 text-[clamp(3rem,5vw,4.5rem)] leading-[0.92] text-forest"
+  >
+    {title}
+  </h2>
+</div>

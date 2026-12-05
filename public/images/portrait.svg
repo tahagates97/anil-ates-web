@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" fill="none">
+  <rect width="900" height="1200" fill="#D7CFC3"/>
+  <rect x="52" y="52" width="796" height="1096" fill="#20332E"/>
+  <rect x="76" y="76" width="748" height="1048" stroke="#B5A58E" stroke-width="1"/>
+  <g stroke="#F5F3ED" stroke-width="1.25">
+    <path d="M76 108 V76 H108"/>
+    <path d="M792 76 H824 V108"/>
+    <path d="M76 1092 V1124 H108"/>
+    <path d="M792 1124 H824 V1092"/>
+  </g>
+  <text x="100" y="1090" fill="#F5F3ED" font-family="Georgia, 'Times New Roman', serif" font-size="18" letter-spacing="6">PORTRE</text>
+</svg>

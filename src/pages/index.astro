@@ -1,0 +1,15 @@
+---
+import About from "../components/About.astro";
+import Contact from "../components/Contact.astro";
+import Hero from "../components/Hero.astro";
+import PracticeAreas from "../components/PracticeAreas.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={site.title} description={site.description}>
+  <Hero />
+  <About />
+  <PracticeAreas />
+  <Contact />
+</BaseLayout>

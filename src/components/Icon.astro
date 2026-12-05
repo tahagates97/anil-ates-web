@@ -1,0 +1,20 @@
+---
+import menu from "lucide-static/icons/menu.svg?raw";
+import close from "lucide-static/icons/x.svg?raw";
+import arrowRight from "lucide-static/icons/arrow-right.svg?raw";
+
+const icons = {
+  menu,
+  x: close,
+  "arrow-right": arrowRight,
+} as const;
+
+interface Props {
+  name: keyof typeof icons;
+  class?: string;
+}
+
+const { name, class: className = "size-5" } = Astro.props;
+---
+
+<span class:list={["icon", className]} aria-hidden="true" set:html={icons[name]} />

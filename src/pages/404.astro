@@ -1,0 +1,23 @@
+---
+import TextLink from "../components/TextLink.astro";
+import { site } from "../data/site";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title={site.notFoundTitle} description={site.notFoundDescription}>
+  <section class="shell py-24 md:py-32 lg:py-40" aria-labelledby="not-found-title">
+    <p class="text-[0.75rem] font-medium tracking-[0.18em] text-stone-ink">404</p>
+    <h1
+      id="not-found-title"
+      class="mt-5 max-w-3xl text-[clamp(3.5rem,8vw,6.5rem)] leading-[0.92] text-forest"
+    >
+      Sayfa bulunamadı
+    </h1>
+    <p class="mt-8 max-w-md text-[1.0625rem] leading-relaxed text-charcoal">
+      Bu adreste bir sayfa yok.
+    </p>
+    <div class="mt-10">
+      <TextLink href="/">Ana sayfaya dön</TextLink>
+    </div>
+  </section>
+</BaseLayout>

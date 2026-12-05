@@ -1,0 +1,6 @@
+# Tasarım onayı sürümü. Arama motorları bu siteyi indekslememelidir.
+# Yayın öncesi bu dosya, meta robots ve dist/_headers içindeki
+# X-Robots-Tag yeniden değerlendirilecektir.
+
+User-agent: *
+Disallow: /

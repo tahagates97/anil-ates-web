@@ -1,0 +1,74 @@
+---
+import { navigation } from "../data/navigation";
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+---
+
+<header class="sticky top-0 z-40 border-b border-stone bg-ivory">
+  <a class="skip-link" href="#icerik">İçeriğe geç</a>
+  <div class="shell flex h-16 items-center justify-between gap-6 md:h-20">
+    <a href="/" class="font-serif text-[1.7rem] leading-none font-medium tracking-[-0.02em] text-forest md:text-[2rem]">
+      <span translate="no">{profile.name}</span>
+      <span class="sr-only">, ana sayfa</span>
+    </a>
+
+    <nav class="hidden items-center gap-x-8 md:flex lg:gap-x-10" aria-label="Sayfa bölümleri">
+      {
+        navigation.map((item) => (
+          <a
+            href={item.href}
+            class="inline-flex min-h-11 items-center text-[0.75rem] font-medium tracking-[0.16em] text-charcoal uppercase transition-colors duration-200 hover:text-forest motion-reduce:transition-none"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <details class="md:hidden" data-mobile-nav>
+      <summary class="flex h-11 w-11 items-center justify-center text-forest">
+        <span class="when-closed sr-only">Menü</span>
+        <span class="when-open sr-only">Menüyü kapat</span>
+        <Icon name="menu" class="when-closed size-5" />
+        <Icon name="x" class="when-open size-5" />
+      </summary>
+      <nav
+        class="mobile-panel fixed inset-x-0 top-16 z-30 border-b border-stone bg-ivory"
+        aria-label="Sayfa bölümleri"
+      >
+        <div class="shell flex flex-col py-3">
+          {
+            navigation.map((item) => (
+              <a
+                href={item.href}
+                class="flex min-h-12 items-center text-[0.8rem] font-medium tracking-[0.16em] text-forest uppercase"
+              >
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const nav = document.querySelector("[data-mobile-nav]");
+
+  if (nav instanceof HTMLDetailsElement) {
+    const summary = nav.querySelector("summary");
+
+    nav.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        nav.open = false;
+      });
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "Escape" || !nav.open) return;
+      nav.open = false;
+      if (summary instanceof HTMLElement) summary.focus();
+    });
+  }
+</script>

@@ -1,0 +1,45 @@
+---
+import { sections } from "../data/navigation";
+import { practiceAreas, practiceSection } from "../data/practice-areas";
+import SectionHeading from "./SectionHeading.astro";
+---
+
+<section
+  id={sections.practice.id}
+  class="section bg-ivory-deep"
+  aria-labelledby="practice-title"
+>
+  <div class="shell">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-start lg:gap-8">
+      <SectionHeading
+        index={practiceSection.index}
+        title={practiceSection.title}
+        headingId="practice-title"
+      />
+      <p class="max-w-xl text-[1.0625rem] leading-relaxed text-charcoal lg:col-span-7 lg:col-start-6 lg:pt-10">
+        {practiceSection.intro}
+      </p>
+    </div>
+
+    <ol class="mt-14 md:mt-20">
+      {
+        practiceAreas.map((area) => (
+          <li
+            class="grid grid-cols-[2.75rem_1fr] gap-x-4 gap-y-3 border-t border-stone py-8 md:grid-cols-12 md:items-baseline md:gap-x-8 md:py-10 last:border-b"
+            data-placeholder={area.placeholder ? "true" : undefined}
+          >
+            <span class="font-serif text-[1.75rem] leading-none text-forest md:col-span-2 md:text-[2rem]" aria-hidden="true">
+              {area.number}
+            </span>
+            <h3 class="text-[clamp(1.85rem,3vw,2.75rem)] leading-none md:col-span-5 md:col-start-3">
+              {area.title}
+            </h3>
+            <p class="col-span-2 max-w-md text-[1rem] leading-relaxed text-stone-ink md:col-span-4 md:col-start-9">
+              {area.summary}
+            </p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
