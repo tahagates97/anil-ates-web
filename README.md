@@ -1,8 +1,8 @@
-# Anıl Ateş
+# Talha Anıl Ateş
 
-İstanbul Barosu’na kayıtlı avukat Anıl Ateş için hazırlanmış kişisel web sitesi. Bu sürüm tasarım onayı içindir: statik bir ön yüz, gerçek mesleki bilgilerin yerini tutan açık işaretli alanlar ve arama motorlarına kapalı bir yayın.
+Talha Anıl Ateş için hazırlanmış kişisel web sitesi. Statik bir ön yüzdür. Metinler verilen Türkçe ve İngilizce özgeçmişlerden alınır. Arama motorlarına kapalıdır.
 
-Sitenin amacı mesleki kimliği sade biçimde göstermektir. Müvekkil yorumu, başarı iddiası veya iş getiren bir pazarlama metni yoktur.
+Sitenin amacı mesleki kimliği sade biçimde göstermektir. Müvekkil yorumu, başarı iddiası veya iş getiren bir pazarlama metni yoktur. Sicil numarası özgeçmişte olmadığı için sitede yoktur.
 
 ## Teknolojiler
 
@@ -46,38 +46,28 @@ Depo `main` dalına bağlandığında her push’ta otomatik derleme beklenir.
 
 Adapter eklenmez. SSR veya sunucu işlevi yoktur.
 
+## Diller
+
+İki statik sayfa vardır. Türkçe `/`, İngilizce `/en`. Dil seçimi gerçek bağlantıdır; istemci tarafında bir dil çerçevesi yoktur. Başlıkta `lang` ve `hreflang` vardır. Metinler `src/data/tr.ts` ve `src/data/en.ts` içindedir. İki dilde ortak olan ad, e-posta, telefon ve portre `src/data/identity.ts` dosyasındadır.
+
 ## İçeriği güncelleme
 
 Görünen metinler bileşenlerin içine yazılmaz. Kaynaklar:
 
-- `src/data/profile.ts` — ad, baro cümlesi, portre, hakkında alanları, iletişim
-- `src/data/navigation.ts` — bölüm kimlikleri ve menü
-- `src/data/practice-areas.ts` — faaliyet alanları
-- `src/data/site.ts` — sayfa başlığı, açıklama, `noindex`
+- `src/data/identity.ts` — ad, e-posta, telefon, portre
+- `src/data/tr.ts` — Türkçe sayfa metni
+- `src/data/en.ts` — İngilizce sayfa metni
+- `src/data/site.ts` — `noindex` ve tema rengi
 
-Henüz bilinmeyen bir alan `placeholder: true` kalır ve sayfada “Yer tutucu” olarak işaretlenir. Gerçek bilgi geldiğinde değer değiştirilir ve `placeholder` `false` yapılır. Sicil numarası, eğitim, mesleğe başlama tarihi, dil ve iletişim bilgisi uydurulmaz.
-
-İletişim satırı bağlantı olmasın diye yer tutucularda `href` yoktur. Gerçek e-posta veya telefon eklenirken `placeholder` kapatılır ve adres yazılır:
-
-```ts
-{
-  id: "email",
-  label: "E-posta",
-  value: "ad@alanadi.com",
-  href: "mailto:ad@alanadi.com",
-  placeholder: false,
-}
-```
-
-Telefon için `href` değeri `tel:+90...` biçimindedir. Adreste satır kırmak için metnin içine `\n` konur.
+Özgeçmişte olmayan bir bilgi eklenmez. Sicil numarası ve sokak adresi bu yüzden yoktur. E-posta `mailto:`, telefon `tel:` bağlantısıdır. Konum satırında bağlantı yoktur. Çok satırlı bir değer için metnin içine `\n` konur.
 
 ## Görseller
 
-Portre yolu `src/data/profile.ts` içindeki `portrait` alanındadır. Şu anki dosya `public/images/portrait.svg` plakasıdır. Gerçek fotoğraf geldiğinde:
+Portre yolu `src/data/identity.ts` içindeki `portrait` alanındadır. Şu anki dosya özgeçmişteki fotoğraftır: `public/images/portrait.jpg`. Daha büyük bir fotoğraf geldiğinde:
 
 1. Dosyayı `public/images/` altına koyun. WebP, yaklaşık 3:4 oran ve uzun kenarı 1600 piksel civarı yeterlidir.
 2. `src`, `width` ve `height` değerlerini yeni dosyaya göre güncelleyin.
-3. `alt` metnini fotoğrafı tarif edecek şekilde yazın. Yer tutucu kalkınca `caption` boş bırakılabilir.
+3. `src/data/tr.ts` ve `src/data/en.ts` içindeki `portraitAlt` metnini fotoğrafı tarif edecek şekilde güncelleyin.
 
 Başka birinin stok portresi kullanılmaz. Hero görseli lazy-load edilmez. Sayfanın alt kısmına eklenecek sonraki görseller `loading="lazy"` almalıdır.
 

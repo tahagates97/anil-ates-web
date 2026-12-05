@@ -1,7 +1,11 @@
 ---
-import { navigation } from "../data/navigation";
-import { profile } from "../data/profile";
+import type { PageContent } from "../data/types";
 
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
@@ -9,18 +13,18 @@ const year = new Date().getFullYear();
   <div class="shell grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-24">
     <div class="lg:col-span-6">
       <p
-        class="font-serif text-[clamp(2.75rem,5vw,4.5rem)] leading-[0.92] font-medium tracking-[-0.03em] text-ivory"
+        class="font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.92] font-medium tracking-[-0.03em] text-ivory"
         translate="no"
       >
-        {profile.name}
+        {content.profile.name}
       </p>
       <p class="mt-5 text-[0.75rem] font-medium tracking-[0.18em] text-stone uppercase">
-        {profile.roleLine}
+        {content.profile.roleLine}
       </p>
     </div>
-    <nav class="flex flex-col lg:col-span-3 lg:pt-2" aria-label="Alt bilgi">
+    <nav class="flex flex-col lg:col-span-3 lg:pt-2" aria-label={content.footerNavLabel}>
       {
-        navigation.map((item) => (
+        content.navigation.map((item) => (
           <a
             href={item.href}
             class="inline-flex min-h-11 items-center text-[0.75rem] font-medium tracking-[0.16em] text-ivory uppercase transition-colors duration-200 hover:text-stone motion-reduce:transition-none"
@@ -31,7 +35,7 @@ const year = new Date().getFullYear();
       }
     </nav>
     <p class="text-[0.875rem] leading-relaxed text-stone lg:col-span-3 lg:pt-3 lg:text-right">
-      © {year} <span translate="no">{profile.name}</span>
+      © {year} <span translate="no">{content.profile.name}</span>
     </p>
   </div>
 </footer>

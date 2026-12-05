@@ -1,7 +1,14 @@
 ---
-import { sections } from "../data/navigation";
-import { profile } from "../data/profile";
+import { identity } from "../data/identity";
+import type { PageContent } from "../data/types";
 import TextLink from "./TextLink.astro";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+const [firstLine, secondLine] = content.profile.heroLines;
 ---
 
 <section class="shell pt-12 pb-20 md:pt-16 md:pb-28 lg:pt-20 lg:pb-32" aria-labelledby="hero-title">
@@ -9,37 +16,35 @@ import TextLink from "./TextLink.astro";
     <div class="md:col-span-7 md:pt-4 lg:pt-8">
       <p class="flex items-center gap-4 text-[0.75rem] font-medium tracking-[0.18em] text-stone-ink uppercase">
         <span class="h-px w-10 shrink-0 bg-stone" aria-hidden="true"></span>
-        {profile.roleLine}
+        {content.profile.roleLine}
       </p>
       <h1
         id="hero-title"
-        class="mt-8 text-[clamp(4.5rem,10.5vw,8.75rem)] leading-[0.9] text-forest"
+        class="mt-8 text-[clamp(3.4rem,8.2vw,7.25rem)] leading-[0.9] text-forest"
         translate="no"
       >
-        {profile.givenName}<br />{profile.familyName}
+        {firstLine}<br />{secondLine}
       </h1>
       <p class="mt-8 max-w-sm text-[1.0625rem] leading-relaxed text-charcoal">
-        {profile.barStatement}
+        {content.profile.statement}
       </p>
       <div class="mt-8">
-        <TextLink href={sections.about.href}>{profile.heroLinkLabel}</TextLink>
+        <TextLink href={`${content.homePath}#${content.experience.id}`}>
+          {content.profile.heroLinkLabel}
+        </TextLink>
       </div>
     </div>
 
     <figure class="w-full md:col-span-5 md:col-start-8">
       <img
-        src={profile.portrait.src}
-        width={profile.portrait.width}
-        height={profile.portrait.height}
-        alt={profile.portrait.alt}
+        src={identity.portrait.src}
+        width={identity.portrait.width}
+        height={identity.portrait.height}
+        alt={content.portraitAlt}
         fetchpriority="high"
         decoding="async"
-        class="aspect-[3/4] w-full bg-mount object-cover"
+        class="aspect-square w-full bg-mount object-cover object-center"
       />
-      <figcaption class="mt-4">
-        <p class="text-[0.75rem] font-medium tracking-[0.18em] text-stone-ink uppercase">Yer tutucu</p>
-        <p class="mt-2 text-[0.98rem] leading-relaxed text-charcoal">{profile.portrait.caption}</p>
-      </figcaption>
     </figure>
   </div>
 </section>

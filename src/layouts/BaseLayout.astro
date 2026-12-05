@@ -2,18 +2,20 @@
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import type { PageContent } from "../data/types";
 import { fontPreloads, site } from "../data/site";
 
 interface Props {
-  title: string;
-  description: string;
+  content: PageContent;
+  title?: string;
+  description?: string;
 }
 
-const { title, description } = Astro.props;
+const { content, title = content.title, description = content.description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={site.locale}>
+<html lang={content.htmlLang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -26,7 +28,9 @@ const { title, description } = Astro.props;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale" content={content.ogLocale} />
+    <link rel="alternate" hreflang="tr" href="/" />
+    <link rel="alternate" hreflang="en" href="/en" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       fontPreloads.map((href) => (
@@ -35,10 +39,10 @@ const { title, description } = Astro.props;
     }
   </head>
   <body>
-    <Header />
+    <Header content={content} />
     <main id="icerik" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer content={content} />
   </body>
 </html>

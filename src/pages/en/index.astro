@@ -1,0 +1,17 @@
+---
+import About from "../../components/About.astro";
+import Contact from "../../components/Contact.astro";
+import Education from "../../components/Education.astro";
+import Experience from "../../components/Experience.astro";
+import Hero from "../../components/Hero.astro";
+import { en } from "../../data/en";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout content={en}>
+  <Hero content={en} />
+  <About content={en} />
+  <Experience content={en} />
+  <Education content={en} />
+  <Contact content={en} />
+</BaseLayout>
