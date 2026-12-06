@@ -74,6 +74,7 @@ export const tr = {
     id: "deneyim",
     title: "Deneyim",
     intro: "Mesleki deneyim ve stajlar, yakın tarihten başlayarak.",
+    detailsLabel: "Ayrıntılar",
     groups: [
       {
         title: "Profesyonel deneyim",
@@ -83,6 +84,8 @@ export const tr = {
             location: "İstanbul, Türkiye / Uzaktan",
             title: "Sözleşme Uzmanı",
             period: "Temmuz 2026 – Devam ediyor",
+            summary:
+              "Uluslararası klinik araştırmalarda merkez sözleşmesi, bütçe ve yazışma işlerini yürüttü.",
             points: [
               "Amerika merkezli küresel bir sözleşmeli araştırma kuruluşunda (CRO), uluslararası klinik araştırmaların merkez sözleşmesi ve bütçe süreçlerini yürüttü; çok uluslu bir yapıda kurumsal iş deneyimi edindi.",
               "Türkiye’deki hastaneler, üniversiteler ve araştırma merkezleriyle yapılan klinik araştırma sözleşmelerini ve ilgili sözleşme belgelerini hazırladı, inceledi ve revize etti.",
@@ -97,6 +100,7 @@ export const tr = {
             location: "Sarıyer / İstanbul",
             title: "Avukat",
             period: "Ocak 2025 – Temmuz 2026",
+            summary: "Kurumsal müvekkillere danışmanlık verdi; sözleşme, dava ve icra işlerini takip etti.",
             points: [
               "Reklam ajansları, mimarlık ofisleri ve holdingler başta olmak üzere farklı sektörlerdeki kurumsal müvekkillere sürekli hukuki danışmanlık verdi.",
               "Holding ve grup şirketlerinin her biriyle birebir çalıştı; hukuki işlerini ayrı ayrı takip etti.",
@@ -118,8 +122,9 @@ export const tr = {
             location: "Şişli / İstanbul",
             title: "Stajyer Avukat",
             period: "Mart 2024 – Aralık 2024",
+            summary: "Dava, danışmanlık, raporlama ve arabuluculuk işlerinde yer aldı.",
             points: [
-              "Medical Park ve G4S gibi müvekkillerin dava, danışmanlık, raporlama ve arabuluculuk işlerinde yer aldı.",
+              "Müvekkillerin dava, danışmanlık, raporlama ve arabuluculuk işlerinde yer aldı.",
               "İş hukukunda hem işveren hem işçi tarafındaki dosyalarda çalıştı; dilekçe hazırlayıp dosyaları yönetti.",
               "Kira hukukunda hukuki belgeler hazırladı, araştırma yaptı ve duruşmalara katıldı.",
               "İcra dosyalarını ve tahsilat işlemlerini takip etti.",
@@ -131,6 +136,7 @@ export const tr = {
             location: "Nişantaşı / İstanbul",
             title: "Stajyer Avukat",
             period: "Şubat 2024 – Haziran 2024",
+            summary: "İş, miras, aile ve şirket hukuku dosyalarında dilekçe hazırladı.",
             points: [
               "Tazminat talepleri, işçilik alacakları ve ıslah dilekçeleri üzerinde çalıştı.",
               "Miras hukukunda haksız işgal, mülkiyet hakkı ve mirasın intikaline ilişkin dilekçeler hazırladı.",
@@ -149,6 +155,7 @@ export const tr = {
             location: "Şişli / İstanbul",
             title: "Stajyer (gönüllü)",
             period: "Ekim 2023 – Ocak 2024",
+            summary: "İcra, haciz ve tahliye işlemlerini yürüttü; ceza, aile ve miras dilekçeleri hazırladı.",
             points: [
               "Müvekkiller adına icra takibi, haciz ve tahliye işlemlerini yürüttü; noter, konsolosluk, mahkeme ve göç idaresindeki işlemleri takip etti.",
               "Ceza, aile ve miras hukukunda dilekçeler hazırladı ve devam eden davalar için hukuki araştırma yaptı.",
@@ -159,6 +166,7 @@ export const tr = {
             location: "Şişli / İstanbul",
             title: "Stajyer (gönüllü)",
             period: "Haziran 2022 – Ağustos 2022",
+            summary: "Kadın hakları ve aile hukuku işlerinde yer aldı; duruşmalara katıldı.",
             points: [
               "Kadın hakları ve toplumsal cinsiyete dayalı şiddetle mücadele alanında çalıştı; Avrupa İnsan Hakları Mahkemesi başvuru dilekçelerini inceledi.",
               "Av. Sibel Erol ile duruşmalara katıldı, aile hukuku dilekçeleri hazırladı ve UYAP kullandı.",
@@ -251,7 +259,7 @@ export const tr = {
     index: "04",
     id: "iletisim",
     title: "İletişim",
-    intro: "Referanslar, talep edilmesi hâlinde paylaşılabilir.",
+    intro: "",
     channels: [
       {
         id: "email",

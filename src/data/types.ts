@@ -18,6 +18,7 @@ export interface Role {
   location: string;
   title: string;
   period: string;
+  summary: string;
   points: readonly string[];
 }
 
@@ -86,6 +87,7 @@ export interface PageContent {
     id: string;
     title: string;
     intro: string;
+    detailsLabel: string;
     groups: readonly ExperienceGroup[];
   };
   education: {

@@ -39,11 +39,17 @@ const experience = content.experience;
                         {role.title}
                       </h4>
                       <p class="mt-2 text-[1rem] leading-relaxed text-charcoal">{role.organization}</p>
-                      <ul class="mt-6 space-y-3 border-l border-stone pl-5">
-                        {role.points.map((point) => (
-                          <li class="text-[0.98rem] leading-relaxed text-charcoal">{point}</li>
-                        ))}
-                      </ul>
+                      <p class="mt-4 max-w-2xl text-[1.02rem] leading-relaxed text-charcoal">{role.summary}</p>
+                      <details class="mt-2">
+                        <summary class="inline-flex min-h-11 items-center text-[0.75rem] font-medium tracking-[0.16em] text-stone-ink uppercase">
+                          {experience.detailsLabel}
+                        </summary>
+                        <ul class="mt-2 mb-2 space-y-3 border-l border-stone pl-5">
+                          {role.points.map((point) => (
+                            <li class="text-[0.98rem] leading-relaxed text-charcoal">{point}</li>
+                          ))}
+                        </ul>
+                      </details>
                     </div>
                   </div>
                 </article>

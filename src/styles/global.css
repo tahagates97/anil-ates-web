@@ -129,6 +129,11 @@
     -webkit-tap-highlight-color: transparent;
   }
 
+  details:not([open])::details-content,
+  details:not([open]) > :not(summary) {
+    display: none;
+  }
+
   summary::-webkit-details-marker {
     display: none;
   }

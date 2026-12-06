@@ -74,6 +74,7 @@ export const en = {
     id: "experience",
     title: "Experience",
     intro: "Professional experience and internships, beginning with the most recent.",
+    detailsLabel: "Details",
     groups: [
       {
         title: "Professional experience",
@@ -83,6 +84,8 @@ export const en = {
             location: "İstanbul, Türkiye / Remote",
             title: "Contract Specialist",
             period: "July 2026 – Present",
+            summary:
+              "Handled site contracts, budgets and correspondence for international clinical trials.",
             points: [
               "Handled site contract and budget processes for international clinical trials at a US-based global contract research organization (CRO), gaining corporate work experience in a multinational structure.",
               "Prepared, reviewed and revised clinical trial agreements and related contract documents with hospitals, universities and research centers across Türkiye.",
@@ -97,6 +100,7 @@ export const en = {
             location: "Sarıyer / İstanbul",
             title: "Attorney at Law",
             period: "January 2025 – July 2026",
+            summary: "Advised corporate clients and followed contract, litigation and enforcement work.",
             points: [
               "Provided ongoing legal counsel to corporate clients across sectors, including advertising agencies, architecture firms and holding companies.",
               "Worked with the individual companies within holding and group structures, following each company’s legal matters separately.",
@@ -118,8 +122,9 @@ export const en = {
             location: "Şişli / İstanbul",
             title: "Legal Intern",
             period: "March 2024 – December 2024",
+            summary: "Took part in litigation, advisory, reporting and mediation work.",
             points: [
-              "Took part in litigation, advisory, reporting and mediation work for clients including Medical Park and G4S.",
+              "Took part in litigation, advisory, reporting and mediation work for clients.",
               "Worked on labor law files for both employers and employees; drafted petitions and managed case files.",
               "Drafted legal documents, conducted research and attended hearings in rental law matters.",
               "Followed enforcement files and collection procedures.",
@@ -131,6 +136,7 @@ export const en = {
             location: "Nişantaşı / İstanbul",
             title: "Legal Intern",
             period: "February 2024 – June 2024",
+            summary: "Drafted petitions in labor, inheritance, family and company matters.",
             points: [
               "Worked on compensation claims, employee receivables and amendment petitions.",
               "Prepared petitions on unlawful possession, property rights and the transfer of an estate in inheritance law.",
@@ -149,6 +155,8 @@ export const en = {
             location: "Şişli / İstanbul",
             title: "Trainee (volunteer)",
             period: "October 2023 – January 2024",
+            summary:
+              "Carried out enforcement work and drafted petitions in criminal, family and inheritance law.",
             points: [
               "Carried out enforcement, seizure and eviction procedures for clients and followed work at notaries, consulates, courts and the migration authority.",
               "Drafted petitions in criminal, family and inheritance law and conducted legal research for ongoing cases.",
@@ -159,6 +167,7 @@ export const en = {
             location: "Şişli / İstanbul",
             title: "Trainee (volunteer)",
             period: "June 2022 – August 2022",
+            summary: "Worked on women’s rights and family law, and attended hearings.",
             points: [
               "Worked on women’s rights and gender-based violence, and reviewed applications to the European Court of Human Rights.",
               "Attended hearings with Attorney Sibel Erol, drafted family law petitions and used UYAP.",
@@ -251,7 +260,7 @@ export const en = {
     index: "04",
     id: "contact",
     title: "Contact",
-    intro: "References are available upon request.",
+    intro: "",
     channels: [
       {
         id: "email",
