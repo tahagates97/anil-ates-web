@@ -2,7 +2,7 @@
 
 Talha Anıl Ateş için hazırlanmış kişisel web sitesi. Statik bir ön yüzdür. Metinler verilen Türkçe ve İngilizce özgeçmişlerden alınır. Arama motorlarına kapalıdır.
 
-Sitenin amacı mesleki kimliği sade biçimde göstermektir. Müvekkil yorumu, başarı iddiası veya iş getiren bir pazarlama metni yoktur. Sicil numarası özgeçmişte olmadığı için sitede yoktur.
+Sitenin amacı mesleki kimliği sade biçimde göstermektir. Müvekkil yorumu, başarı iddiası veya iş getiren bir pazarlama metni yoktur. Avukat sicil numarası 95759’dur. Açık adres yoktur; konum Şişli, İstanbul’dur.
 
 ## Teknolojiler
 
@@ -59,11 +59,11 @@ Görünen metinler bileşenlerin içine yazılmaz. Kaynaklar:
 - `src/data/en.ts` — İngilizce sayfa metni
 - `src/data/site.ts` — `noindex` ve tema rengi
 
-Özgeçmişte olmayan bir bilgi eklenmez. Sicil numarası ve sokak adresi bu yüzden yoktur. E-posta `mailto:`, telefon `tel:` bağlantısıdır. Konum satırında bağlantı yoktur. Çok satırlı bir değer için metnin içine `\n` konur.
+Özgeçmişte olmayan bir bilgi eklenmez. Sicil numarası sahip tarafından verilmiştir: 95759. Sokak adresi yoktur; konum Şişli, İstanbul olarak kalır. E-posta `mailto:`, telefon `tel:` bağlantısıdır. Konum satırında bağlantı yoktur. Çok satırlı bir değer için metnin içine `\n` konur.
 
 ## Görseller
 
-Portre yolu `src/data/identity.ts` içindeki `portrait` alanındadır. Şu anki dosya özgeçmişteki fotoğraftır: `public/images/portrait.jpg`. Daha büyük bir fotoğraf geldiğinde:
+Portre yolu `src/data/identity.ts` içindeki `portrait` alanındadır. Şu anki dosya `public/images/portrait.jpg`. Gri stüdyo zemini sayfanın fildişi rengine çekilmiştir. Başka bir fotoğraf geldiğinde:
 
 1. Dosyayı `public/images/` altına koyun. WebP, yaklaşık 3:4 oran ve uzun kenarı 1600 piksel civarı yeterlidir.
 2. `src`, `width` ve `height` değerlerini yeni dosyaya göre güncelleyin.

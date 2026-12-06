@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is the personal site of Talha Anıl Ateş. Keep it calm, factual, and free of advertising. Copy comes from the supplied Turkish and English CVs. Do not invent a bar registration number or a street address; neither is on the CV.
+This repository is the personal site of Talha Anıl Ateş. Keep it calm, factual, and free of advertising. Copy comes from the supplied Turkish and English CVs. The bar registration number, given by the owner, is 95759. Do not invent a street address. The location line stays Şişli, İstanbul.
 
 ## Architecture
 
@@ -73,7 +73,7 @@ Headings use Cormorant Garamond 500. Navigation and body use Manrope 400 and 500
 - `TextLink` is the quiet underlined link with an arrow.
 - `Icon` accepts `menu`, `x`, and `arrow-right`.
 
-The portrait is the photograph from the CV, `public/images/portrait.jpg`. Email and phone are real `mailto:` and `tel:` links. The location line has no link. Alt text lives in `portraitAlt` on each language file.
+The portrait is `public/images/portrait.jpg`, the supplied photograph on the page’s ivory ground. Email and phone are real `mailto:` and `tel:` links. The location line has no link. Alt text lives in `portraitAlt` on each language file.
 
 ## Performance and accessibility
 
@@ -90,6 +90,6 @@ The portrait is the photograph from the CV, `public/images/portrait.jpg`. Email 
 
 Do not add a backend, database, API, authentication, admin, CMS, React, contact form, WhatsApp, booking flow, or analytics.
 
-Do not invent a bar registration number, a street address, or any fact that is not on the CV. Do not claim expertise, superiority, outcomes, or client results. Named organisations in the experience section stay biographical sentences from the CV. The Turkey Bar Association advertising rules apply: no testimonials, win statistics, guarantees, or slogans aimed at obtaining work.
+Do not change the bar registration number 95759, invent a street address, or add any fact that is not on the CV or supplied by the owner. Do not claim expertise, superiority, outcomes, or client results. Named organisations in the experience section stay biographical sentences from the CV. The Turkey Bar Association advertising rules apply: no testimonials, win statistics, guarantees, or slogans aimed at obtaining work.
 
 Before a public launch, replace the portrait placeholder, review the copy against professional rules, and only then reconsider the noindex configuration.

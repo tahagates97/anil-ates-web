@@ -46,6 +46,7 @@ export const tr = {
       "Kocaeli Üniversitesi Hukuk Fakültesi mezunu. Altınbaş Üniversitesi’nde özel hukuk yüksek lisansına devam ediyor. Mesleki geçmişi avukatlık ile uluslararası klinik araştırmalarda sözleşme çalışmasını kapsar.",
     facts: [
       { id: "location", label: "Konum", value: "Şişli, İstanbul" },
+      { id: "registration", label: "Sicil no", value: "95759" },
       {
         id: "role",
         label: "Güncel görev",

@@ -46,6 +46,7 @@ export const en = {
       "Graduate of Kocaeli University Faculty of Law. Currently studying for a master’s degree in private law at Altınbaş University. Professional experience covers legal practice and contract work in international clinical research.",
     facts: [
       { id: "location", label: "Location", value: "Şişli, Istanbul" },
+      { id: "registration", label: "Registration no.", value: "95759" },
       {
         id: "role",
         label: "Current role",

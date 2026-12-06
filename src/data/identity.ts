@@ -1,4 +1,4 @@
-/** Facts shared by both languages. Do not invent a bar registration number; the CV does not include one. */
+/** Facts shared by both languages. The bar registration number lives in the language files. */
 
 export const identity = {
   name: "Talha Anıl Ateş",
@@ -9,7 +9,7 @@ export const identity = {
   phoneHref: "tel:+905347058071",
   portrait: {
     src: "/images/portrait.jpg",
-    width: 292,
-    height: 292,
+    width: 695,
+    height: 1024,
   },
 } as const;
