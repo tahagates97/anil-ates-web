@@ -13,14 +13,14 @@ const languages = [
 ] as const;
 ---
 
-<header class="sticky top-0 z-40 border-b border-stone bg-ivory">
+<header class="sticky top-0 z-40 border-b border-bronze bg-ivory">
   <a class="skip-link" href="#icerik">{content.skipLink}</a>
-  <div class="shell flex h-16 items-center justify-between gap-2 md:h-20 md:gap-6">
+  <div class="shell flex h-16 items-center justify-between gap-2 md:h-[4.75rem] md:gap-6">
     <a
       href={content.homePath}
-      class="min-w-0 flex-1 overflow-hidden font-serif text-[clamp(0.95rem,3.4vw,1.8rem)] leading-none font-medium tracking-[-0.02em] text-forest"
+      class="min-w-0 flex-1 overflow-hidden font-serif text-[clamp(1.05rem,3.4vw,1.35rem)] leading-none font-medium tracking-[0.03em] text-forest"
     >
-      <span class="block truncate" translate="no">{content.profile.name}</span>
+      <span class="block truncate" translate="no">{content.profile.wordmark}</span>
       <span class="sr-only">, {content.homeAria}</span>
     </a>
 
@@ -30,7 +30,7 @@ const languages = [
           content.navigation.map((item) => (
             <a
               href={item.href}
-              class="inline-flex min-h-11 items-center text-[0.75rem] font-medium tracking-[0.16em] text-charcoal uppercase transition-colors duration-200 hover:text-forest motion-reduce:transition-none"
+              class="inline-flex min-h-11 items-center text-[0.68rem] font-medium tracking-[0.17em] text-charcoal uppercase transition-colors duration-300 hover:text-stone-ink motion-reduce:transition-none"
             >
               {item.label}
             </a>
@@ -72,8 +72,8 @@ const languages = [
           <Icon name="menu" class="when-closed size-5" />
           <Icon name="x" class="when-open size-5" />
         </summary>
-        <nav class="mobile-panel fixed inset-x-0 top-16 z-30 border-b border-stone bg-ivory" aria-label={content.navLabel}>
-          <div class="shell flex flex-col py-3">
+        <nav class="mobile-panel fixed inset-x-0 top-16 z-30 border-b border-bronze bg-ivory md:top-[4.75rem]" aria-label={content.navLabel}>
+          <div class="shell flex flex-col py-5">
             {
               content.navigation.map((item) => (
                 <a

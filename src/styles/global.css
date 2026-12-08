@@ -40,12 +40,13 @@
 }
 
 @theme {
-  --color-forest: #20332e;
-  --color-ivory: #f5f3ed;
+  --color-forest: #20352e;
+  --color-ivory: #f3f0e8;
   --color-ivory-deep: #ebe6dc;
   --color-stone: #b5a58e;
   --color-stone-ink: #5c564c;
   --color-charcoal: #272b29;
+  --color-bronze: #a18b68;
   --color-white: #ffffff;
   --color-mount: #d7cfc3;
 
@@ -77,7 +78,7 @@
     background-color: var(--color-ivory);
     color: var(--color-charcoal);
     font-family: var(--font-sans);
-    font-size: 1.0625rem;
+    font-size: 1rem;
     font-weight: 400;
     line-height: 1.65;
   }
@@ -169,19 +170,60 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    .hero-copy,
+    .hero-portrait {
+      animation: none !important;
+    }
   }
 }
 
 @layer components {
   .shell {
     width: 100%;
-    max-width: 90rem;
+    max-width: 96rem;
     margin-inline: auto;
-    padding-inline: 1.25rem;
+    padding-inline: clamp(1.25rem, 4vw, 5rem);
   }
 
   .section {
-    padding-block: 5rem;
+    padding-block: clamp(5.5rem, 10vw, 10rem);
+  }
+
+  .hero-section {
+    padding-block: clamp(3rem, 7vw, 7.5rem);
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--color-stone-ink);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    line-height: 1.4;
+    text-transform: uppercase;
+  }
+
+  .eyebrow span {
+    width: 2.5rem;
+    height: 1px;
+    flex: none;
+    background: var(--color-bronze);
+  }
+
+  .hero-copy,
+  .hero-portrait {
+    animation: reveal 800ms ease-out both;
+  }
+
+  .hero-portrait {
+    animation-delay: 120ms;
+  }
+
+  .hero-portrait img {
+    filter: saturate(0.35) contrast(1.04);
   }
 
   .icon {
@@ -210,22 +252,9 @@
   }
 
   @media (min-width: 48rem) {
-    .shell {
-      padding-inline: 2rem;
-    }
-
-    .section {
-      padding-block: 7rem;
-    }
-  }
-
-  @media (min-width: 64rem) {
-    .shell {
-      padding-inline: 3.5rem;
-    }
-
-    .section {
-      padding-block: 9rem;
+    .hero-portrait {
+      margin-right: calc(clamp(2rem, 4vw, 5rem) * -1);
+      width: calc(100% + clamp(2rem, 4vw, 5rem));
     }
   }
 
@@ -242,6 +271,18 @@
     body {
       background: white;
     }
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

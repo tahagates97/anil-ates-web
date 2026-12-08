@@ -1,0 +1,28 @@
+---
+import type { PageContent } from "../data/types";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+const approach = content.approach;
+---
+
+<section id={approach.id} class="section bg-forest text-ivory" aria-labelledby="approach-title">
+  <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <p class="text-[0.7rem] font-medium tracking-[0.2em] text-stone">{approach.index}</p>
+      <h2 id="approach-title" class="mt-5 text-[clamp(3.2rem,6vw,5.6rem)] leading-[0.88] text-ivory">
+        {approach.title}
+      </h2>
+    </div>
+    <div class="lg:col-span-7 lg:col-start-6 lg:pt-12">
+      <p class="max-w-2xl font-serif text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.14] tracking-[-0.02em] text-ivory">
+        {approach.lead}
+      </p>
+      <div class="mt-10 h-px w-20 bg-bronze" aria-hidden="true"></div>
+      <p class="mt-9 max-w-xl text-[1rem] leading-[1.85] text-ivory">{approach.body}</p>
+    </div>
+  </div>
+</section>

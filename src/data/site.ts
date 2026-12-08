@@ -1,6 +1,6 @@
 export const site = {
   robots: "noindex, nofollow",
-  themeColor: "#F5F3ED",
+  themeColor: "#F3F0E8",
 } as const;
 
 export const fontPreloads = [

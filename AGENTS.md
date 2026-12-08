@@ -1,95 +1,44 @@
 # Agent notes
 
-This repository is the personal site of Talha Anıl Ateş. Keep it calm, factual, and free of advertising. Copy comes from the supplied Turkish and English CVs. The bar registration number, given by the owner, is 95759. Do not invent a street address. The location line stays Şişli, İstanbul.
+This repository is the bilingual website of individual attorney Talha Anıl Ateş. It is not a CV, portfolio, law-firm team, or partnership website. Keep all copy calm, factual, restrained, and compliant with Turkish attorney advertising rules.
 
 ## Architecture
 
-Astro 7 builds static HTML into `dist/`. There is no adapter, no server runtime, and no client framework. Tailwind CSS 4 is attached with `@tailwindcss/vite`. TypeScript runs in strict mode (`astro/tsconfigs/strict`).
+Astro 7 builds static HTML into `dist/`. There is no adapter, server runtime, client framework, backend, form, CMS, analytics, or client-side router. Tailwind CSS 4 is attached with `@tailwindcss/vite`; TypeScript uses strict mode.
 
-```
-public/          fonts, portrait, favicon, robots.txt, Cloudflare _headers
-src/components/  one Astro file per region of the page
-src/layouts/     BaseLayout.astro — document shell
-src/pages/       index.astro (Turkish), en/index.astro (English), 404.astro
-src/data/        all visible copy and navigation
-src/styles/      global.css — tokens, fonts, base rules
-```
+- `src/pages/index.astro` and `src/pages/en/index.astro` compose the Turkish and English pages.
+- `src/data/tr.ts` and `src/data/en.ts` contain all language-specific visible copy.
+- `src/data/identity.ts` contains the verified shared name, email, phone, and portrait.
+- `src/data/types.ts` defines the content model.
+- `src/layouts/BaseLayout.astro` owns the document shell, metadata, header, and footer.
+- `src/styles/global.css` owns fonts, tokens, base rules, and the minimal entrance motion.
 
-`index.astro` and `en/index.astro` only compose the layout and sections. Copy does not live in components.
+Keep `/` and `/en` as static routes linked with `hreflang`. The only client script closes the mobile navigation on activation and Escape.
 
-- `identity.ts` — name, email, phone, portrait, shared by both languages
-- `tr.ts` and `en.ts` — full page copy, typed by `types.ts`
-- `site.ts` — robots directive and theme color
+## Content
 
-Languages are two static routes, `/` and `/en`, linked with `hreflang`. Do not add a client i18n framework. Code identifiers and these notes are English.
+The page consists of hero, practice areas, approach, and contact. Do not add CV timelines, employers, internships, education, certificates, volunteering, skills, language lists, bar registration details, or current employment information.
 
-The only client script closes the mobile disclosure on link activation and Escape. Do not add view transitions, analytics, or a client router.
+Practice areas are awaiting owner approval. Do not publish inferred or proposed areas as current services. Keep the typed `practice.areas` array easy to update once approved.
 
-## Coding standards
+Do not make claims of expertise, specialization, superiority, results, availability, rankings, awards, or guarantees. Do not add clients, testimonials, case outcomes, advertising slogans, or facts not supplied by the owner. Do not imply a team or partnership. New visible strings belong in `src/data`, not components.
 
-- Prefer semantic elements: `header`, `nav`, `main`, `section`, `footer`, `dl`, `address`, `figure`.
-- One `h1` per page. Section titles are `h2`. Role and degree titles are `h3` or `h4` as marked in the components.
-- Type component props with an `interface`. Do not use `any`.
-- Import values normally. `verbatimModuleSyntax` is on; use `import type` only for types.
-- Keep sections visually distinct. Do not introduce a shared card grid.
-- A new visible string belongs in `src/data`, not in a component.
-- Icons come from `lucide-static` through `Icon.astro`, inlined at build time. Do not load the Lucide runtime script.
+## Design
 
-## Design principles
+The visual direction is an editorial European boutique-law aesthetic: warm ivory paper, dark forest green, restrained bronze rules, large Cormorant Garamond headings, Manrope text, wide margins, asymmetric composition, and generous negative space.
 
-The site should feel like a printed monograph: warm paper, a large serif name, hairline rules, and one dark closing band. It must not look like a law-firm WordPress theme.
+Do not add gradients, large shadows, glass effects, neon colors, legal cliché imagery, repeated cards, excessive rounding, stock portraits, or landing-page patterns. Bronze is for hairlines and small accents, not low-contrast body text.
 
-Use wide margins, an asymmetric two-column hero from the `md` breakpoint up, and a stacked mobile order (kicker, name, statement, link, then the portrait). Do not simply scale the desktop layout down.
+The portrait is `public/images/portrait.jpg`. No separate original background photograph is currently available. Do not generate or reconstruct the person or background. Preserve explicit dimensions and eager loading in the hero.
 
-Motion is limited to color, border, and a short arrow shift. `prefers-reduced-motion` removes it. Anchor scrolling is smooth and turns off for that preference.
+## Coding and accessibility
 
-Do not use scales of justice, gavels, courthouse columns, gold legal emblems, heavy gradients, glassmorphism, large shadows, pill cards, stock photography of other people, or scroll-jacking.
+- Prefer semantic HTML; keep one `h1` and use `h2` for section titles.
+- Type component props with interfaces; do not use `any`.
+- Use `import type` for types.
+- Keep static output and avoid new dependencies and unnecessary JavaScript.
+- Preserve the skip link, visible focus states, 44px menu targets, keyboard behavior, and reduced-motion behavior.
+- Prevent horizontal overflow from 320px upward and meet WCAG 2.2 AA contrast.
+- Keep the approval build `noindex` in metadata, `robots.txt`, and `public/_headers`.
 
-## Color and type
-
-Tokens live in `@theme` inside `src/styles/global.css`.
-
-| Token | Hex | Use |
-| --- | --- | --- |
-| `forest` | `#20332E` | Headings, header wordmark, footer ground |
-| `ivory` | `#F5F3ED` | Page background |
-| `ivory-deep` | `#EBE6DC` | Experience band |
-| `stone` | `#B5A58E` | Rules, and text on `forest` only |
-| `stone-ink` | `#5C564C` | Secondary text on ivory |
-| `charcoal` | `#272B29` | Body text |
-| `white` | `#FFFFFF` | Reserved |
-| `mount` | `#D7CFC3` | Portrait mat |
-
-`stone` on ivory fails WCAG text contrast. Use it for rules and for text on `forest`. Secondary text on ivory uses `stone-ink` or `charcoal`.
-
-Headings use Cormorant Garamond 500. Navigation and body use Manrope 400 and 500. Both are self-hosted WOFF2 files with Latin and Latin Extended subsets so Turkish letters render. Do not add unused weights. Licenses are in `public/fonts/`.
-
-## Components
-
-- `BaseLayout` owns the document head, skip link target, header, and footer.
-- `Header` is sticky, opaque ivory, with a disclosure menu below `lg` and a TR / EN switch that is always visible.
-- `Hero` carries the only `h1`.
-- `SectionHeading` keeps the index and title scale consistent. The body of each section is allowed to differ.
-- `TextLink` is the quiet underlined link with an arrow.
-- `Icon` accepts `menu`, `x`, and `arrow-right`.
-
-The portrait is `public/images/portrait.jpg`, the supplied photograph on the page’s ivory ground. Email and phone are real `mailto:` and `tel:` links. The location line has no link. Alt text lives in `portraitAlt` on each language file.
-
-## Performance and accessibility
-
-- Static HTML, one small menu script, no layout framework on the client.
-- Preload the four critical font files. `font-display: swap`.
-- Hero image: `fetchpriority="high"`, explicit width and height, not lazy.
-- No horizontal scroll from 320px upward. Shell padding is the page gutter.
-- `lang` follows the page (`tr` or `en`). Names that must not be translated use `translate="no"`.
-- Skip link, visible `:focus-visible` outlines, 44px menu target, and section `scroll-margin` under the sticky header.
-- Contrast target is WCAG 2.2 AA. Do not fade text with opacity.
-- The approval build is `noindex` via the meta tag, `robots.txt`, and `public/_headers`.
-
-## Scope and constraints
-
-Do not add a backend, database, API, authentication, admin, CMS, React, contact form, WhatsApp, booking flow, or analytics.
-
-Do not change the bar registration number 95759, invent a street address, or add any fact that is not on the CV or supplied by the owner. Do not claim expertise, superiority, outcomes, or client results. Named organisations in the experience section stay biographical sentences from the CV. The Turkey Bar Association advertising rules apply: no testimonials, win statistics, guarantees, or slogans aimed at obtaining work.
-
-Before a public launch, replace the portrait placeholder, review the copy against professional rules, and only then reconsider the noindex configuration.
+Before public launch, obtain an original portrait with its natural background, approve practice-area and approach copy, review professional-rule compliance, and only then reconsider `noindex`.

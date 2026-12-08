@@ -1,17 +1,15 @@
 ---
-import About from "../components/About.astro";
+import Approach from "../components/Approach.astro";
 import Contact from "../components/Contact.astro";
-import Education from "../components/Education.astro";
-import Experience from "../components/Experience.astro";
 import Hero from "../components/Hero.astro";
+import PracticeAreas from "../components/PracticeAreas.astro";
 import { tr } from "../data/tr";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout content={tr}>
   <Hero content={tr} />
-  <About content={tr} />
-  <Experience content={tr} />
-  <Education content={tr} />
+  <PracticeAreas content={tr} />
+  <Approach content={tr} />
   <Contact content={tr} />
 </BaseLayout>
