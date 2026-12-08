@@ -1,12 +1,12 @@
 # Talha Anıl Ateş
 
-Talha Anıl Ateş’in Türkçe ve İngilizce bireysel avukatlık sitesi. Editorial, sade ve statik bir ön yüzdür; CV veya ekip/büro sitesi değildir. Tasarım onay sürümü arama motorlarına kapalıdır.
+Talha Anıl Ateş’in Türkçe ve İngilizce bireysel avukatlık sitesi. Site, sahibi tarafından sağlanan klasik Avrupa/antetli kâğıt estetiğindeki tasarım referansının mevcut Astro mimarisine aktarımıdır.
 
 ## Teknik yapı
 
 - Astro 7, statik çıktı (`dist/`)
 - TypeScript strict mode
-- Tailwind CSS 4
+- Tailwind CSS 4 ve merkezi global CSS
 - Yerel Cormorant Garamond 500 ve Manrope 400–500 fontları
 - Cloudflare Pages uyumlu, adaptersiz yapı
 
@@ -25,7 +25,7 @@ npm run build
 npm run preview
 ```
 
-Cloudflare Pages ayarları:
+Cloudflare Pages:
 
 - Build command: `npm run build`
 - Output directory: `dist`
@@ -34,25 +34,26 @@ Cloudflare Pages ayarları:
 
 ## Sayfalar ve içerik
 
-Türkçe rota `/`, İngilizce rota `/en` adresindedir. Dil seçimi gerçek bağlantılar ve `hreflang` ile çalışır.
+Türkçe rota `/`, İngilizce rota `/en/` adresindedir. Her rota ayrı statik HTML üretir; canonical ve `hreflang` bağlantıları bulunur.
 
 Sayfa sırası:
 
 1. Hero
-2. Çalışma Alanları / Practice Areas
-3. Yaklaşım / Approach
-4. İletişim / Contact
+2. Hakkımda / About
+3. Çalışma Alanları / Practice Areas
+4. Yaklaşım / Approach
+5. İletişim / Contact
 
-Tüm görünür metinler `src/data/tr.ts` ve `src/data/en.ts` dosyalarındadır. Ortak doğrulanmış ad, e-posta, telefon ve portre `src/data/identity.ts` içinde tutulur.
+Tüm görünür metinler `src/data/tr.ts` ve `src/data/en.ts` dosyalarındadır. Ortak ad, e-posta ve portre `src/data/identity.ts` içinde tutulur. İletişim yalnızca e-posta ile sağlanır; telefon verisi bulunmaz.
 
-Çalışma alanları henüz onaylanmadığı için `practice.areas` dizileri boştur. Alanlar site sahibi tarafından onaylandıktan sonra iki dilde bu dizilere eklenmelidir. Yaklaşım metinleri de yayımdan önce site sahibince onaylanmalıdır.
+## Portre ve fontlar
 
-## Görsel
+Geçici portre `public/images/portrait-reference.webp` dosyasıdır. Yeni orijinal portre geldiğinde yalnızca bu dosya ve gerekirse `src/data/identity.ts` içindeki boyutlar değiştirilmelidir.
 
-Mevcut portre `public/images/portrait.jpg` dosyasıdır. Projede doğal arka planı korunmuş ayrı bir orijinal bulunmadığından görsel yalnızca CSS ile düşük doygunluklu sunulur; kişi veya arka plan yapay olarak üretilmez.
+Yerel fontlarda Cormorant Garamond’ın yalnızca normal 500 ağırlığı vardır. Referanstaki italik kullanım tarayıcı senteziyle karşılanır; özgün italik görünüm için daha sonra lisanslı yerel italik dosyası eklenmelidir.
 
-Yeni bir orijinal fotoğraf geldiğinde dosya `public/images/` altına eklenmeli; `src/data/identity.ts` içindeki yol ve boyutlar ile iki dildeki `portraitAlt` güncellenmelidir.
+## Heceleme ve yayın
 
-## Yayın öncesi
+Türkçe metni değiştirerek soft hyphen ekleyen JavaScript kullanılmaz. Paragraflarda dil etiketine bağlı CSS `hyphens: auto` ve kontrollü satır kırma uygulanır; başlık, özel ad ve e-posta kapsam dışıdır.
 
-`robots.txt`, sayfa metadata’sı ve `public/_headers` birlikte indekslemeyi engeller. Portre, çalışma alanları, yaklaşım metni ve meslek kurallarına uygunluk onaylanmadan bu ayarlar değiştirilmemelidir.
+Tasarım onay sürümü `robots.txt`, metadata ve `public/_headers` ile indekslemeye kapalıdır. Portre ile hukuki bilgilendirme ve çalışma alanı ifadeleri onaylanmadan bu ayarlar değiştirilmemelidir.

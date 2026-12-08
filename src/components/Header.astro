@@ -1,6 +1,5 @@
 ---
 import type { PageContent } from "../data/types";
-import Icon from "./Icon.astro";
 
 interface Props {
   content: PageContent;
@@ -13,100 +12,33 @@ const languages = [
 ] as const;
 ---
 
-<header class="sticky top-0 z-40 border-b border-bronze bg-ivory">
+<header class="site-header">
   <a class="skip-link" href="#icerik">{content.skipLink}</a>
-  <div class="shell flex h-16 items-center justify-between gap-2 md:h-[4.75rem] md:gap-6">
-    <a
-      href={content.homePath}
-      class="min-w-0 flex-1 overflow-hidden font-serif text-[clamp(1.05rem,3.4vw,1.35rem)] leading-none font-medium tracking-[0.03em] text-forest"
-    >
-      <span class="block truncate" translate="no">{content.profile.wordmark}</span>
-      <span class="sr-only">, {content.homeAria}</span>
-    </a>
-
-    <div class="flex shrink-0 items-center gap-1 sm:gap-4 lg:gap-8">
-      <nav class="hidden items-center gap-x-6 lg:flex xl:gap-x-8" aria-label={content.navLabel}>
-        {
-          content.navigation.map((item) => (
+  <nav class="site-nav" aria-label={content.navLabel}>
+    {
+      content.navigation.map((item) => (
+        <a href={item.href} class="nav-link">
+          {item.label}
+        </a>
+      ))
+    }
+    <span class="language-switch" aria-label={content.languageLabel}>
+      {
+        languages.map((language, index) => (
+          <>
+            {index > 0 && <span aria-hidden="true">/</span>}
             <a
-              href={item.href}
-              class="inline-flex min-h-11 items-center text-[0.68rem] font-medium tracking-[0.17em] text-charcoal uppercase transition-colors duration-300 hover:text-stone-ink motion-reduce:transition-none"
+              href={language.href}
+              hreflang={language.code}
+              lang={language.code}
+              aria-current={content.locale === language.code ? "page" : undefined}
+              title={language.name}
             >
-              {item.label}
+              {language.label}
             </a>
-          ))
-        }
-      </nav>
-
-      <nav class="flex items-center gap-1 text-[0.75rem] font-medium tracking-[0.08em] sm:gap-2 sm:tracking-[0.14em]" aria-label={content.languageLabel}>
-        {
-          languages.map((language, index) => (
-            <>
-              {index > 0 && (
-                <span class="text-stone" aria-hidden="true">
-                  /
-                </span>
-              )}
-              <a
-                href={language.href}
-                hreflang={language.code}
-                lang={language.code}
-                aria-current={content.locale === language.code ? "page" : undefined}
-                class:list={[
-                  "inline-flex min-h-11 items-center",
-                  content.locale === language.code ? "text-forest" : "text-stone-ink hover:text-forest",
-                ]}
-              >
-                <span class="sr-only">{language.name}</span>
-                <span aria-hidden="true">{language.label}</span>
-              </a>
-            </>
-          ))
-        }
-      </nav>
-
-      <details class="lg:hidden" data-mobile-nav>
-        <summary class="flex h-11 w-11 items-center justify-center text-forest">
-          <span class="when-closed sr-only">{content.menuOpen}</span>
-          <span class="when-open sr-only">{content.menuClose}</span>
-          <Icon name="menu" class="when-closed size-5" />
-          <Icon name="x" class="when-open size-5" />
-        </summary>
-        <nav class="mobile-panel fixed inset-x-0 top-16 z-30 border-b border-bronze bg-ivory md:top-[4.75rem]" aria-label={content.navLabel}>
-          <div class="shell flex flex-col py-5">
-            {
-              content.navigation.map((item) => (
-                <a
-                  href={item.href}
-                  class="flex min-h-12 items-center text-[0.8rem] font-medium tracking-[0.16em] text-forest uppercase"
-                >
-                  {item.label}
-                </a>
-              ))
-            }
-          </div>
-        </nav>
-      </details>
-    </div>
-  </div>
+          </>
+        ))
+      }
+    </span>
+  </nav>
 </header>
-
-<script>
-  const nav = document.querySelector("[data-mobile-nav]");
-
-  if (nav instanceof HTMLDetailsElement) {
-    const summary = nav.querySelector("summary");
-
-    nav.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        nav.open = false;
-      });
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape" || !nav.open) return;
-      nav.open = false;
-      if (summary instanceof HTMLElement) summary.focus();
-    });
-  }
-</script>

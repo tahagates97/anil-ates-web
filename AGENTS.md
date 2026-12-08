@@ -1,6 +1,6 @@
 # Agent notes
 
-This repository is the bilingual website of individual attorney Talha Anıl Ateş. It is not a CV, portfolio, law-firm team, or partnership website. Keep all copy calm, factual, restrained, and compliant with Turkish attorney advertising rules.
+This repository is the bilingual website of individual attorney Talha Anıl Ateş. It is not a CV, portfolio, team, or partnership website. Keep all copy calm, factual, restrained, and compliant with Turkish attorney advertising rules.
 
 ## Architecture
 
@@ -8,37 +8,38 @@ Astro 7 builds static HTML into `dist/`. There is no adapter, server runtime, cl
 
 - `src/pages/index.astro` and `src/pages/en/index.astro` compose the Turkish and English pages.
 - `src/data/tr.ts` and `src/data/en.ts` contain all language-specific visible copy.
-- `src/data/identity.ts` contains the verified shared name, email, phone, and portrait.
+- `src/data/identity.ts` contains the shared name, email, and portrait.
 - `src/data/types.ts` defines the content model.
 - `src/layouts/BaseLayout.astro` owns the document shell, metadata, header, and footer.
-- `src/styles/global.css` owns fonts, tokens, base rules, and the minimal entrance motion.
+- `src/styles/global.css` owns local fonts, tokens, layout rules, and the hero entrance motion.
 
-Keep `/` and `/en` as static routes linked with `hreflang`. The only client script closes the mobile navigation on activation and Escape.
+Keep `/` and `/en/` as static routes linked with canonical and `hreflang` metadata. The header uses wrapping links rather than a client-side mobile menu. Do not add a language redirect.
 
-## Content
+## Approved content scope
 
-The page consists of hero, practice areas, approach, and contact. Do not add CV timelines, employers, internships, education, certificates, volunteering, skills, language lists, bar registration details, or current employment information.
+The page consists of hero, about, six practice areas, approach, email contact, and a legal-information footer. This content came from the owner-provided design reference and may be rendered in Turkish and English.
 
-Practice areas are awaiting owner approval. Do not publish inferred or proposed areas as current services. Keep the typed `practice.areas` array easy to update once approved.
+Do not reintroduce named employers, office names, a career timeline, certificates, awards, clients, testimonials, case outcomes, bar registration details, a telephone number, or current-employment details. Do not make claims of specialization, superiority, results, rankings, constant availability, or guarantees. Do not imply a team or partnership.
 
-Do not make claims of expertise, specialization, superiority, results, availability, rankings, awards, or guarantees. Do not add clients, testimonials, case outcomes, advertising slogans, or facts not supplied by the owner. Do not imply a team or partnership. New visible strings belong in `src/data`, not components.
+New visible strings belong in `src/data`, not components. The email meeting-request subject must remain language-specific.
 
 ## Design
 
-The visual direction is an editorial European boutique-law aesthetic: warm ivory paper, dark forest green, restrained bronze rules, large Cormorant Garamond headings, Manrope text, wide margins, asymmetric composition, and generous negative space.
+Follow the approved letterhead-inspired reference: `#F3EFE6` background, `#F8F5EE` paper, `#1F332C` ink, restrained gold details, Cormorant Garamond headings, Manrope text, wide negative space, double hero frames, and thin gold gradient rules.
 
-Do not add gradients, large shadows, glass effects, neon colors, legal cliché imagery, repeated cards, excessive rounding, stock portraits, or landing-page patterns. Bronze is for hairlines and small accents, not low-contrast body text.
+Do not add large shadows, neon colors, legal cliché imagery, repeated cards, excessive rounding, or generic landing-page patterns. The only animation is the subtle hero entrance and it must respect reduced motion.
 
-The portrait is `public/images/portrait.jpg`. No separate original background photograph is currently available. Do not generate or reconstruct the person or background. Preserve explicit dimensions and eager loading in the hero.
+The about portrait is `public/images/portrait-reference.webp`, extracted from the owner-provided reference. It is temporary and should later be replaceable by changing the single portrait entry in `src/data/identity.ts`. Do not generate or reconstruct the person.
 
-## Coding and accessibility
+The local font set currently contains Cormorant Garamond 500 normal and Manrope 400–500 normal. Italic Cormorant text uses browser synthesis until an approved local italic file is supplied.
 
-- Prefer semantic HTML; keep one `h1` and use `h2` for section titles.
+## Accessibility and publishing
+
+- Keep one `h1`; use `h2` for section titles and semantic lists/description lists.
 - Type component props with interfaces; do not use `any`.
-- Use `import type` for types.
-- Keep static output and avoid new dependencies and unnecessary JavaScript.
-- Preserve the skip link, visible focus states, 44px menu targets, keyboard behavior, and reduced-motion behavior.
+- Preserve the skip link, visible focus states, 44px navigation targets, keyboard access, and reduced-motion behavior.
 - Prevent horizontal overflow from 320px upward and meet WCAG 2.2 AA contrast.
+- Use CSS `hyphens: auto` on language-tagged prose. Do not inject soft hyphens into text, names, headings, email addresses, or URLs.
 - Keep the approval build `noindex` in metadata, `robots.txt`, and `public/_headers`.
 
-Before public launch, obtain an original portrait with its natural background, approve practice-area and approach copy, review professional-rule compliance, and only then reconsider `noindex`.
+Before public launch, approve the portrait and all legal/advertising-rule language, then reconsider `noindex`.

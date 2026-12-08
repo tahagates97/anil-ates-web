@@ -20,7 +20,7 @@ const { content, title = content.title, description = content.description } = As
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content={site.robots} />
-    <meta name="format-detection" content="telephone=no, email=no, address=no" />
+    <meta name="format-detection" content="email=no, address=no" />
     <meta name="theme-color" content={site.themeColor} />
     <meta name="color-scheme" content="light" />
     <title>{title}</title>
@@ -29,8 +29,10 @@ const { content, title = content.title, description = content.description } = As
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content={content.ogLocale} />
+    <link rel="canonical" href={content.homePath} />
     <link rel="alternate" hreflang="tr" href="/" />
-    <link rel="alternate" hreflang="en" href="/en" />
+    <link rel="alternate" hreflang="en" href="/en/" />
+    <link rel="alternate" hreflang="x-default" href="/" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       fontPreloads.map((href) => (

@@ -5,6 +5,9 @@ node_modules/
 dist/
 .astro/
 
+# owner-provided design references (not part of production)
+reference/
+
 # environment
 .env
 .env.*

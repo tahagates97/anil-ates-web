@@ -9,14 +9,18 @@ export interface NavItem {
 export interface PracticeArea {
   id: string;
   title: string;
-  description?: string;
+  description: string;
+  featured?: boolean;
 }
 
-export interface ContactChannel {
-  id: string;
+export interface Fact {
   label: string;
-  value: string;
-  href?: string;
+  lines: readonly string[];
+}
+
+export interface Principle {
+  title: string;
+  description: string;
 }
 
 export interface PageContent {
@@ -28,11 +32,7 @@ export interface PageContent {
   homePath: string;
   alternatePath: string;
   skipLink: string;
-  menuOpen: string;
-  menuClose: string;
-  homeAria: string;
   navLabel: string;
-  footerNavLabel: string;
   languageLabel: string;
   portraitAlt: string;
   notFoundTitle: string;
@@ -42,36 +42,47 @@ export interface PageContent {
   notFoundLink: string;
   profile: {
     name: string;
-    wordmark: string;
-    roleLine: string;
+    tagline: string;
     statement: string;
-    heroLinkLabel: string;
+    aboutLinkLabel: string;
   };
   navigation: readonly NavItem[];
-  practice: {
-    index: string;
+  about: {
     id: string;
     title: string;
-    intro: string;
-    emptyState: string;
+    paragraphs: readonly [string, string, string, string];
+    facts: readonly Fact[];
+  };
+  practice: {
+    id: string;
+    label: string;
+    title: string;
+    introStart: string;
+    introEmphasis: string;
+    introEnd: string;
     areas: readonly PracticeArea[];
   };
   approach: {
-    index: string;
     id: string;
+    label: string;
     title: string;
-    lead: string;
+    leadStart: string;
+    leadEmphasis: string;
+    leadEnd: string;
     body: string;
+    principles: readonly Principle[];
   };
   contact: {
-    index: string;
     id: string;
+    label: string;
     title: string;
     intro: string;
+    emailLabel: string;
     requestLabel: string;
     requestHref: string;
-    urgentNote: string;
-    privacyNote: string;
-    channels: readonly ContactChannel[];
+  };
+  footer: {
+    name: string;
+    legal: string;
   };
 }

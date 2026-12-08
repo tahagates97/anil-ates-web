@@ -6,36 +6,11 @@ interface Props {
 }
 
 const { content } = Astro.props;
-const year = new Date().getFullYear();
 ---
 
-<footer class="bg-forest text-ivory">
-  <div class="shell grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:items-start lg:gap-8 lg:py-24">
-    <div class="lg:col-span-6">
-      <p
-        class="font-serif text-[clamp(2.5rem,5vw,4.25rem)] leading-[0.92] font-medium tracking-[-0.03em] text-ivory"
-        translate="no"
-      >
-        {content.profile.name}
-      </p>
-      <p class="mt-5 text-[0.75rem] font-medium tracking-[0.18em] text-stone uppercase">
-        {content.profile.roleLine}
-      </p>
-    </div>
-    <nav class="flex flex-col lg:col-span-3 lg:pt-2" aria-label={content.footerNavLabel}>
-      {
-        content.navigation.map((item) => (
-          <a
-            href={item.href}
-            class="inline-flex min-h-11 items-center text-[0.75rem] font-medium tracking-[0.16em] text-ivory uppercase transition-colors duration-200 hover:text-stone motion-reduce:transition-none"
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-    <p class="text-[0.875rem] leading-relaxed text-stone lg:col-span-3 lg:pt-3 lg:text-right">
-      © {year} <span translate="no">{content.profile.name}</span>
-    </p>
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name" translate="no">{content.footer.name}</p>
+    <p class="footer-legal prose-copy">{content.footer.legal}</p>
   </div>
 </footer>

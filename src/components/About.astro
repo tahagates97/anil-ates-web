@@ -1,0 +1,56 @@
+---
+import { identity } from "../data/identity";
+import type { PageContent } from "../data/types";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+const about = content.about;
+---
+
+<section id={about.id} class="band about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="about-top">
+      <figure class="portrait">
+        <img
+          src={identity.portrait.src}
+          width={identity.portrait.width}
+          height={identity.portrait.height}
+          alt={content.portraitAlt}
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+      <h2 id="about-title">{about.title}</h2>
+      <div class="ornament" aria-hidden="true"><i></i><b></b><i></i></div>
+    </div>
+
+    <div class="about-body prose-copy">
+      {
+        about.paragraphs.map((paragraph, index) => (
+          <p class:list={[index === 0 && "lead"]}>{paragraph}</p>
+        ))
+      }
+
+      <dl class="facts">
+        {
+          about.facts.map((fact) => (
+            <div>
+              <dt>{fact.label}</dt>
+              <dd>
+                {fact.lines.map((line, index) => (
+                  <>
+                    {index > 0 && <br />}
+                    {line}
+                  </>
+                ))}
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
