@@ -1,0 +1,20 @@
+---
+import TextLink from "./TextLink.astro";
+import type { PageContent } from "../data/types";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="band article-page" aria-labelledby="unavailable-title">
+  <div class="article-wrap">
+    <h1 id="unavailable-title">{content.articles.unavailableHeading}</h1>
+    <p class="article-empty">{content.articles.unavailableBody}</p>
+    <p class="article-back article-back-end">
+      <TextLink href={content.homePath}>{content.notFoundLink}</TextLink>
+    </p>
+  </div>
+</section>

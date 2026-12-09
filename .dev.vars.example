@@ -1,0 +1,4 @@
+# Cloudflare Pages Functions, local only. Do not commit real values.
+# Use the Supabase publishable key. Never put a secret or service_role key here.
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_PUBLISHABLE_KEY=sb_publishable_your-key

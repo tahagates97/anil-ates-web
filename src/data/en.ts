@@ -1,7 +1,8 @@
-import { identity } from "./identity";
-import type { PageContent } from "./types";
+import { identity } from "./identity.ts";
+import type { PageContent } from "./types.ts";
 
 const home = "/en/";
+const articlesPath = "/en/articles/";
 
 export const en = {
   locale: "en",
@@ -32,7 +33,25 @@ export const en = {
     { id: "practice-areas", href: `${home}#practice-areas`, label: "Practice Areas" },
     { id: "approach", href: `${home}#approach`, label: "Approach" },
     { id: "contact", href: `${home}#contact`, label: "Contact" },
+    { id: "articles", href: articlesPath, label: "Articles" },
   ],
+  articles: {
+    label: "Articles",
+    heading: "Articles",
+    description: "Published articles by Talha Anıl Ateş.",
+    listPath: articlesPath,
+    empty: "There are no published articles yet.",
+    read: "Read the article",
+    back: "Back to articles",
+    paginationLabel: "Pages",
+    previous: "Previous",
+    next: "Next",
+    pageStatus: "Page {current} of {total}",
+    unavailableTitle: `This page cannot be opened right now — ${identity.name}`,
+    unavailableDescription: "The content cannot be displayed right now.",
+    unavailableHeading: "This page cannot be opened right now",
+    unavailableBody: "The content cannot be displayed right now. Please try again later.",
+  },
   about: {
     id: "about",
     title: "About",

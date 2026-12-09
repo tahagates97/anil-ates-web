@@ -11,6 +11,8 @@ reference/
 # environment
 .env
 .env.*
+.dev.vars
+.wrangler/
 
 # logs
 npm-debug.log*

@@ -1,7 +1,8 @@
-import { identity } from "./identity";
-import type { PageContent } from "./types";
+import { identity } from "./identity.ts";
+import type { PageContent } from "./types.ts";
 
 const home = "/";
+const articlesPath = "/yazilar/";
 
 export const tr = {
   locale: "tr",
@@ -32,7 +33,25 @@ export const tr = {
     { id: "alanlar", href: `${home}#alanlar`, label: "Çalışma Alanları" },
     { id: "yaklasim", href: `${home}#yaklasim`, label: "Yaklaşım" },
     { id: "iletisim", href: `${home}#iletisim`, label: "İletişim" },
+    { id: "articles", href: articlesPath, label: "Yazılar" },
   ],
+  articles: {
+    label: "Yazılar",
+    heading: "Yazılar",
+    description: "Talha Anıl Ateş’in yayımlanmış yazıları.",
+    listPath: articlesPath,
+    empty: "Henüz yayımlanmış bir yazı yok.",
+    read: "Yazıyı oku",
+    back: "Yazılara dön",
+    paginationLabel: "Sayfalar",
+    previous: "Önceki",
+    next: "Sonraki",
+    pageStatus: "Sayfa {current} / {total}",
+    unavailableTitle: `Sayfa şu anda açılamıyor — ${identity.name}`,
+    unavailableDescription: "İçerik şu anda görüntülenemiyor.",
+    unavailableHeading: "Sayfa şu anda açılamıyor",
+    unavailableBody: "İçerik şu anda görüntülenemiyor. Lütfen bir süre sonra yeniden deneyin.",
+  },
   about: {
     id: "hakkimda",
     title: "Hakkımda",

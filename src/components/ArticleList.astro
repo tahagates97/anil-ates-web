@@ -1,0 +1,25 @@
+---
+import type { PageContent } from "../data/types";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="band articles" aria-labelledby="articles-title">
+  <div class="wrap">
+    <h1 id="articles-title">{content.articles.heading}</h1>
+    <hr class="gold-rule article-rule" />
+    <ol id="article-list" class="article-list" hidden></ol>
+    <nav
+      id="article-pagination"
+      class="article-pages"
+      aria-label={content.articles.paginationLabel}
+      hidden
+    >
+    </nav>
+    <p id="article-empty" class="article-empty" hidden>{content.articles.empty}</p>
+  </div>
+</section>

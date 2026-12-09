@@ -1,0 +1,25 @@
+---
+import TextLink from "./TextLink.astro";
+import type { PageContent } from "../data/types";
+
+interface Props {
+  content: PageContent;
+}
+
+const { content } = Astro.props;
+---
+
+<section class="band article-page" aria-labelledby="article-title">
+  <div class="article-wrap">
+    <p class="article-back">
+      <TextLink href={content.articles.listPath}>{content.articles.back}</TextLink>
+    </p>
+    <p id="article-category" class="section-label" hidden></p>
+    <h1 id="article-title"></h1>
+    <p class="article-meta">
+      <time id="article-date" hidden datetime=""></time>
+    </p>
+    <figure id="article-cover" class="article-cover" hidden></figure>
+    <div id="article-body" class="article-body" lang={content.htmlLang}></div>
+  </div>
+</section>

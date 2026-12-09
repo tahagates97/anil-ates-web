@@ -3,12 +3,18 @@ import type { PageContent } from "../data/types";
 
 interface Props {
   content: PageContent;
+  currentNavId?: string;
+  languageHrefs?: { tr: string; en: string };
 }
 
-const { content } = Astro.props;
+const { content, currentNavId, languageHrefs } = Astro.props;
+const hrefs = {
+  tr: languageHrefs?.tr ?? (content.locale === "tr" ? content.homePath : content.alternatePath),
+  en: languageHrefs?.en ?? (content.locale === "en" ? content.homePath : content.alternatePath),
+};
 const languages = [
-  { code: "tr", label: "TR", name: "Türkçe", href: content.locale === "tr" ? content.homePath : content.alternatePath },
-  { code: "en", label: "EN", name: "English", href: content.locale === "en" ? content.homePath : content.alternatePath },
+  { code: "tr", label: "TR", name: "Türkçe", href: hrefs.tr },
+  { code: "en", label: "EN", name: "English", href: hrefs.en },
 ] as const;
 ---
 
@@ -17,7 +23,12 @@ const languages = [
   <nav class="site-nav" aria-label={content.navLabel}>
     {
       content.navigation.map((item) => (
-        <a href={item.href} class="nav-link">
+        <a
+          href={item.href}
+          class="nav-link"
+          data-nav={item.id}
+          aria-current={currentNavId === item.id ? "page" : undefined}
+        >
           {item.label}
         </a>
       ))
@@ -28,6 +39,7 @@ const languages = [
           <>
             {index > 0 && <span aria-hidden="true">/</span>}
             <a
+              data-language={language.code}
               href={language.href}
               hreflang={language.code}
               lang={language.code}

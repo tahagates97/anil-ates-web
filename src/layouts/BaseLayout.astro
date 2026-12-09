@@ -9,9 +9,21 @@ interface Props {
   content: PageContent;
   title?: string;
   description?: string;
+  dynamicSeo?: boolean;
+  currentNavId?: string;
+  languageHrefs?: { tr: string; en: string };
 }
 
-const { content, title = content.title, description = content.description } = Astro.props;
+const {
+  content,
+  dynamicSeo = false,
+  currentNavId,
+  languageHrefs,
+} = Astro.props;
+const title = dynamicSeo ? "__SEO_TITLE__" : (Astro.props.title ?? content.title);
+const description = dynamicSeo ? "__SEO_DESCRIPTION__" : (Astro.props.description ?? content.description);
+const canonical = dynamicSeo ? "__SEO_CANONICAL__" : content.homePath;
+const ogType = dynamicSeo ? "__SEO_TYPE__" : "website";
 ---
 
 <!doctype html>
@@ -24,15 +36,38 @@ const { content, title = content.title, description = content.description } = As
     <meta name="theme-color" content={site.themeColor} />
     <meta name="color-scheme" content="light" />
     <title>{title}</title>
-    <meta name="description" content={description} />
+    {
+      dynamicSeo ? (
+        <meta data-seo="description" name="description" content={description} />
+      ) : (
+        <meta name="description" content={description} />
+      )
+    }
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    {
+      dynamicSeo ? (
+        <meta data-seo="og-description" property="og:description" content={description} />
+      ) : (
+        <meta property="og:description" content={description} />
+      )
+    }
+    <meta property="og:type" content={ogType} />
+    {dynamicSeo && <meta property="og:url" content={canonical} />}
     <meta property="og:locale" content={content.ogLocale} />
-    <link rel="canonical" href={content.homePath} />
-    <link rel="alternate" hreflang="tr" href="/" />
-    <link rel="alternate" hreflang="en" href="/en/" />
-    <link rel="alternate" hreflang="x-default" href="/" />
+    {dynamicSeo && <meta data-seo="og-image" content="__SEO_IMAGE__" />}
+    <link rel="canonical" href={canonical} />
+    {
+      dynamicSeo ? (
+        <meta data-seo="alternates" content="__SEO_ALTERNATES__" />
+      ) : (
+        <>
+          <link rel="alternate" hreflang="tr" href="/" />
+          <link rel="alternate" hreflang="en" href="/en/" />
+          <link rel="alternate" hreflang="x-default" href="/" />
+        </>
+      )
+    }
+    {dynamicSeo && <meta data-seo="jsonld" content="__SEO_JSONLD__" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     {
       fontPreloads.map((href) => (
@@ -41,7 +76,7 @@ const { content, title = content.title, description = content.description } = As
     }
   </head>
   <body>
-    <Header content={content} />
+    <Header content={content} currentNavId={currentNavId} languageHrefs={languageHrefs} />
     <main id="icerik" tabindex="-1">
       <slot />
     </main>

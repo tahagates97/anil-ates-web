@@ -1,0 +1,14 @@
+---
+import ArticleList from "../../components/ArticleList.astro";
+import { tr } from "../../data/tr";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  content={tr}
+  dynamicSeo
+  currentNavId="articles"
+  languageHrefs={{ tr: "__LANG_TR__", en: "__LANG_EN__" }}
+>
+  <ArticleList content={tr} />
+</BaseLayout>

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "include": [
+    "/yazilar",
+    "/yazilar/*",
+    "/en/articles",
+    "/en/articles/*",
+    "/gorseller/*",
+    "/sitemap.xml",
+    "/robots.txt",
+    "/shells",
+    "/shells/*"
+  ],
+  "exclude": []
+}

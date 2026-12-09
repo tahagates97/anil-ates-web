@@ -47,6 +47,23 @@ export interface PageContent {
     aboutLinkLabel: string;
   };
   navigation: readonly NavItem[];
+  articles: {
+    label: string;
+    heading: string;
+    description: string;
+    listPath: string;
+    empty: string;
+    read: string;
+    back: string;
+    paginationLabel: string;
+    previous: string;
+    next: string;
+    pageStatus: string;
+    unavailableTitle: string;
+    unavailableDescription: string;
+    unavailableHeading: string;
+    unavailableBody: string;
+  };
   about: {
     id: string;
     title: string;

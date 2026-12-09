@@ -1,0 +1,14 @@
+---
+import ArticleUnavailable from "../../components/ArticleUnavailable.astro";
+import { tr } from "../../data/tr";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  content={tr}
+  title={tr.articles.unavailableTitle}
+  description={tr.articles.unavailableDescription}
+  currentNavId="articles"
+>
+  <ArticleUnavailable content={tr} />
+</BaseLayout>
